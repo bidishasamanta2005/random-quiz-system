@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Random Quiz System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            padding: 30px;
+        }
+
+        .quiz-container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .question {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f8f8;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        #quiz {
+            display: none;
+        }
+
+        #result {
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="quiz-container">
+
+    <h1>Online Quiz</h1>
+
+    <div id="startScreen">
+        <p>There are 50 questions in the question bank.</p>
+        <p>10 random questions will be given to you.</p>
+
+        <button onclick="startQuiz()">Start Quiz</button>
+    </div>
+
+    <div id="quiz">
+
+        <form id="quizForm"></form>
+
+        <button onclick="submitQuiz()">Submit Quiz</button>
+
+        <div id="result"></div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    // ==========================================
+    // 50 QUESTIONS
+    // ==========================================
+
+    const questions = [
+
+        {
+            question: "1. What does HTML stand for?",
+            options: [
+                "Hyper Text Markup Language",
+                "High Text Machine Language",
+                "Hyperlinks Text Mark Language",
+                "Home Tool Markup Language"
+            ],
+            answer: 0
+        },
+
+        {
+            question: "2. What does CSS stand for?",
+            options: [
+                "Creative Style Sheets",
+                "Cascading Style Sheets",
+                "Computer Style Sheets",
+                "Colorful Style Sheets"
+            ],
+            answer: 1
+        },
+
+        {
+            question: "3. Which language is used to style a web page?",
+            options: [
+                "HTML",
+                "CSS",
+                "Java",
+                "Python"
+            ],
+            answer: 1
+        },
+
+        {
+            question: "4. Which language is mainly used to make web pages interactive?",
+            options: [
+                "HTML",
+                "CSS",
+                "JavaScript",
+                "SQL"
+            ],
+            answer: 2
+        },
+
+        {
+            question: "5. Which tag is used for the largest heading?",
+            options: [
+                "<h1>",
+                "<h6>",
+                "<head>",
+                "<heading>"
+            ],
+            answer: 0
+        },
+
+        {
+            question: "6. Which tag creates a paragraph?",
+            options: [
+                "<para>",
+                "<p>",
+                "<paragraph>",
+                "<text>"
+            ],
+            answer: 1
+        },
+
+        {
+            question: "7. Which tag is used to create a link?",
+            options: [
+                "<link>",
+                "<a>",
+                "<url>",
+                "<href>"
+            ],
+            answer: 1
+        },
+
+        {
+            question: "8. Which property changes text color in CSS?",
+            options: [
+                "font-color",
+                "text-color",
+                "color",
+                "background-color"
+            ],
+            answer: 2
+        },
+
+        {
+            question: "9. Which CSS property changes the background color?",
+            options: [
+                "color",
+                "background-color",
+                "bgcolor",
+                "background"
+            ],
+            answer: 1
+        },
+
+        {
+            question: "10. Which symbol is used for an ID selector in CSS?",
+            options: [
+                ".",
+                "#",
+                "*",
+                "@"
+            ],
+            answer: 1
+        },
+
+        {
+            question: "11. Which symbol is used for a class selector?",
+            options: [
+                "#",
+                ".",
+                "*",
+                "$"
+            ],
+            answer: 1
+        },
+
+        {
+            question: "12. Which keyword declares a variable in JavaScript?",
+            options: [
+                "var",
+                "int",
+                "string",
+                "define"
+            ],
+            answer: 0
+        },
+
+        {
+            question: "13. Which method displays a message in JavaScript?",
+            options: [
+                "print()",
+                "display()",
+                "alert()",
+                "message()"
+            ],
+            answer: 2
+        },
+
+        {
+            question: "14. Which operator is used for addition?",
+            options: [
+                "+",
+                "-",
+                "*",
+                "/"
+            ],
+            answer: 0
+        },
+
+        {
+            question: "15. Which data type stores true or false?",
+            options: [
+                "String",
+                "Boolean",
+                "Integer",
+                "Array"
+            ],
+            answer: 1
+        },
+
+        {
+            question: "16. Which tag is used to insert an image?",
+            options: [
+                "<image>",
+                "<img>",
+                "<picture>",
+                "<src>"
+            ],
+            answer: 1
+        },
+
+        {
+            question: "17. Which attribute specifies an image source?",
+            options: [
+                "href",
+                "src",
+                "link",
+                "source"
+            ],
+            answer: 1
+        },
+
+        {
+            question: "18. Which HTML tag creates an unordered list?",
+            options: [
+                "<ol>",
+                "<ul>",
+                "<list>",
+                "<li>"
+            ],
+            answer: 1
+        },
+
+        {
+            question: "19. Which HTML tag creates a list item?",
+            options: [
+                "<item>",
+                "<li>",
+                "<list>",
+                "<ul>"
+            ],
+            answer: 1
+        },
+
+        {
+            question: "20. Which tag creates a table?",
+            options: [
+                "<table>",
+                "<tab>",
+                "<tr>",
+                "<td>"
+            ],
+            answer: 0
+        },
+
+        // Questions 21-50
+
+        {
+            question: "21. What is an algorithm?",
+            options: [
+                "A programming language",
+                "A step-by-step procedure",
+                "A computer",
+                "A database"
+            ],
+            answer: 1
+        },
+
+        {
+            question: "22. Which search algorithm checks elements one by one?",
+            options: [
+                "Binary Search",
+                "Linear Search",
+                "Hash Search",
+                "Tree Search"
+            ],
+            answer: 1
+        },
+
+        {
+            question: "23. Binary search requires the data to be:",
+            options: [
+                "Random",
+                "Sorted",
+                "Duplicated",
+                "Encrypted"
+            ],
+            answer: 1
+        },
+
+        {
+            question: "24. What is the worst-case time complexity of linear search?",
+            options: [
+                "O(1)",
+                "O(log n)",
+                "O(n)",
+                "O(n²)"
+            ],
+            answer: 2
+        },
+
+        {
+            question: "25. What is the worst-case time complexity of binary search?",
+            options: [
+                "O(n)",
+                "O(log n)",
+                "O(n²)",
+                "O(1)"
+            ],
+            answer: 1
+        },
+
+        {
+            question: "26. What does CPU stand for?",
+            options: [
+                "Central Processing Unit",
+                "Computer Processing Utility",
+                "Central Program Unit",
+                "Control Processing Unit"
+            ],
+            answer: 0
+        },
+
+        {
+            question: "27. What does RAM stand for?",
+            options: [
+                "Read Access Memory",
+                "Random Access Memory",
+                "Run Access Memory",
+                "Rapid Access Machine"
+            ],
+            answer: 1
+        },
+
+        {
+            question: "28. Which is an operating system?",
+            options: [
+                "Windows",
+                "HTML",
+                "CSS",
+                "SQL"
+            ],
+            answer: 0
+        },
+
+        {
+            question: "29. Which data structure uses FIFO?",
+            options: [
+                "Stack",
+                "Queue",
+                "Tree",
+                "Graph"
+            ],
+            answer: 1
+        },
+
+        {
+            question: "30. Which data structure uses LIFO?",
+            options: [
+                "Queue",
+                "Stack",
+                "Array",
+                "Graph"
+            ],
+            answer: 1
+        },
+
+        {
+            question: "31. What does SQL stand for?",
+            options: [
+                "Structured Query Language",
+                "Simple Query Language",
+                "System Query Language",
+                "Standard Question Language"
+            ],
+            answer: 0
+        },
+
+        {
+            question: "32. Which command is used to retrieve data from a database?",
+            options: [
+                "GET",
+                "SELECT",
+                "FETCHDATA",
+                "READ"
+            ],
+            answer: 1
+        },
+
+        {
+            question: "33. Which command adds data to a database?",
+            options: [
+                "INSERT",
+                "ADD",
+                "PUT",
+                "CREATE"
+            ],
+            answer: 0
+        },
+
+        {
+            question: "34. Which command removes data from a database?",
+            options: [
+                "REMOVE",
+                "DELETE",
+                "DROP DATA",
+                "CLEAR"
+            ],
+            answer: 1
+        },
+
+        {
+            question: "35. Which is a programming language?",
+            options: [
+                "Python",
+                "HTML",
+                "CSS",
+                "HTTP"
+            ],
+            answer: 0
+        },
+
+        {
+            question: "36. Which programming language is known for its use in web browsers?",
+            options: [
+                "JavaScript",
+                "C",
+                "SQL",
+                "Assembly"
+            ],
+            answer: 0
+        },
+
+        {
+            question: "37. What is a variable?",
+            options: [
+                "A storage location for data",
+                "A computer screen",
+                "A database",
+                "An operating system"
+            ],
+            answer: 0
+        },
+
+        {
+            question: "38. What is an array?",
+            options: [
+                "Collection of values",
+                "Operating system",
+                "Compiler",
+                "Database"
+            ],
+            answer: 0
+        },
+
+        {
+            question: "39. Which symbol is commonly used for comments in JavaScript?",
+            options: [
+                "//",
+                "##",
+                "<!--",
+                "**"
+            ],
+            answer: 0
+        },
+
+        {
+            question: "40. Which keyword is used to define a function in JavaScript?",
+            options: [
+                "function",
+                "method",
+                "define",
+                "fun"
+            ],
+            answer: 0
+        },
+
+        {
+            question: "41. What is a database?",
+            options: [
+                "Collection of organized data",
+                "A programming language",
+                "A CPU",
+                "A web browser"
+            ],
+            answer: 0
+        },
+
+        {
+            question: "42. What does URL stand for?",
+            options: [
+                "Uniform Resource Locator",
+                "Universal Resource Link",
+                "Uniform Reference Link",
+                "User Resource Locator"
+            ],
+            answer: 0
+        },
+
+        {
+            question: "43. Which protocol is used for secure web communication?",
+            options: [
+                "HTTP",
+                "HTTPS",
+                "FTP",
+                "SMTP"
+            ],
+            answer: 1
+        },
+
+        {
+            question: "44. What does HTTP stand for?",
+            options: [
+                "HyperText Transfer Protocol",
+                "High Transfer Text Protocol",
+                "Hyper Tool Transfer Program",
+                "Home Text Transfer Protocol"
+            ],
+            answer: 0
+        },
+
+        {
+            question: "45. Which device connects computers to a network?",
+            options: [
+                "Router",
+                "Keyboard",
+                "Monitor",
+                "Printer"
+            ],
+            answer: 0
+        },
+
+        {
+            question: "46. What is the full form of WWW?",
+            options: [
+                "World Wide Web",
+                "World Web Window",
+                "Wide World Web",
+                "Web World Wide"
+            ],
+            answer: 0
+        },
+
+        {
+            question: "47. Which one is a web browser?",
+            options: [
+                "Chrome",
+                "Windows",
+                "Linux",
+                "Python"
+            ],
+            answer: 0
+        },
+
+        {
+            question: "48. Which one is an operating system?",
+            options: [
+                "Linux",
+                "Chrome",
+                "HTML",
+                "JavaScript"
+            ],
+            answer: 0
+        },
+
+        {
+            question: "49. What is the purpose of a compiler?",
+            options: [
+                "Translate source code",
+                "Browse websites",
+                "Store images",
+                "Create hardware"
+            ],
+            answer: 0
+        },
+
+        {
+            question: "50. What is debugging?",
+            options: [
+                "Finding and fixing errors",
+                "Creating a database",
+                "Designing hardware",
+                "Installing Windows"
+            ],
+            answer: 0
+        }
+
+    ];
+
+
+    // ==========================================
+    // RANDOM SHUFFLE FUNCTION
+    // ==========================================
+
+    function shuffle(array) {
+
+        let shuffled = [...array];
+
+        for (let i = shuffled.length - 1; i > 0; i--) {
+
+            let j = Math.floor(Math.random() * (i + 1));
+
+            [shuffled[i], shuffled[j]] =
+            [shuffled[j], shuffled[i]];
+        }
+
+        return shuffled;
+    }
+
+
+    // ==========================================
+    // START QUIZ
+    // ==========================================
+
+    function startQuiz() {
+
+        // Select 10 random questions from 50
+        const selectedQuestions =
+            shuffle(questions).slice(0, 10);
+
+        let quizHTML = "";
+
+        selectedQuestions.forEach((q, index) => {
+
+            quizHTML += `
+                <div class="question">
+
+                    <h3>${index + 1}. ${q.question.substring(q.question.indexOf(".") + 1)}</h3>
+
+                    ${q.options.map((option, optionIndex) => `
+                        <label>
+                            <input type="radio"
+                                   name="question${index}"
+                                   value="${optionIndex}">
+                            ${option}
+                        </label>
+                        <br>
+                    `).join("")}
+
+                </div>
+            `;
+
+        });
+
+
+        document.getElementById("quizForm").innerHTML = quizHTML;
+
+        // Save selected questions
+        window.currentQuiz = selectedQuestions;
+
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quiz").style.display = "block";
+    }
+
+
+    // ==========================================
+    // SUBMIT QUIZ
+    // ==========================================
+
+    function submitQuiz() {
+
+        let score = 0;
+
+        window.currentQuiz.forEach((q, index) => {
+
+            const selected =
+                document.querySelector(
+                    `input[name="question${index}"]:checked`
+                );
+
+            if (selected &&
+                parseInt(selected.value) === q.answer) {
+
+                score++;
+            }
+
+        });
+
+
+        document.getElementById("result").innerHTML =
+            "Your Score: " + score + " / 10";
+
+    }
+
+</script>
+
+</body>
+</html>
